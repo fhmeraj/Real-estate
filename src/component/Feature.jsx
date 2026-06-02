@@ -1,4 +1,3 @@
-import React from 'react'
 
 const projects = [
   {
@@ -48,11 +47,11 @@ function Feature() {
                 className="h-80 w-full object-cover transition duration-500 group-hover:scale-110"
               />
 
-              {/* Gradient - shows on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+              {/* Gradient - shows on hover on desktop, always visible on mobile */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-300" />
 
-              {/* Text content - shows on hover */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              {/* Text content - shows on hover on desktop, always visible on mobile */}
+              <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-0 opacity-100 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition duration-300">
                 <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
                   ● {project.badge}
                 </span>

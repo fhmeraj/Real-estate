@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 
 const partners = [
   { img: 'https://picsum.photos/seed/ltecc/160/80', name: 'Partner 1' },
@@ -11,8 +11,28 @@ const partners = [
 
 function Partners() {
   const [current, setCurrent] = useState(0)
-  const visible = 4
-  const max = partners.length - visible
+  const [visible, setVisible] = useState(4)
+
+  const max = Math.max(0, partners.length - visible)
+
+  useEffect(() => {
+    const handleResize = () => {
+      let v = 4
+      if (window.innerWidth < 640) {
+        v = 1
+      } else if (window.innerWidth < 1024) {
+        v = 2
+      }
+      setVisible(v)
+      
+      const newMax = Math.max(0, partners.length - v)
+      setCurrent((prev) => Math.min(prev, newMax))
+    }
+
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // Auto slide
   useEffect(() => {
@@ -20,7 +40,7 @@ function Partners() {
       setCurrent((prev) => (prev >= max ? 0 : prev + 1))
     }, 3000)
     return () => clearInterval(timer)
-  }, [])
+  }, [max])
 
   const prev = () => setCurrent((prev) => (prev <= 0 ? max : prev - 1))
   const next = () => setCurrent((prev) => (prev >= max ? 0 : prev + 1))
@@ -48,7 +68,7 @@ function Partners() {
           {/* Prev */}
           <button
             onClick={prev}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-500 transition hover:border-orange-500 hover:text-orange-500"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-500 transition hover:border-orange-500 hover:text-orange-500 cursor-pointer"
           >
             ←
           </button>
@@ -57,10 +77,14 @@ function Partners() {
           <div className="flex-1 overflow-hidden">
             <div
               className="flex gap-4 transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(calc(-${current} * (25% + 4px)))` }}
+              style={{ transform: `translateX(calc(-${current} * (100% + 16px) / ${visible}))` }}
             >
               {partners.map((partner) => (
-                <div key={partner.name} className="w-1/4 shrink-0">
+                <div
+                  key={partner.name}
+                  className="shrink-0"
+                  style={{ width: `calc((100% - ${(visible - 1) * 16}px) / ${visible})` }}
+                >
                   <img
                     src={partner.img}
                     alt={partner.name}
@@ -74,7 +98,7 @@ function Partners() {
           {/* Next */}
           <button
             onClick={next}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-500 transition hover:border-orange-500 hover:text-orange-500"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-500 transition hover:border-orange-500 hover:text-orange-500 cursor-pointer"
           >
             →
           </button>

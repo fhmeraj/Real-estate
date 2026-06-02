@@ -1,4 +1,3 @@
-import React from 'react'
 import { FaPencilRuler, FaClipboardList, FaHardHat, FaCheckCircle } from 'react-icons/fa'
 
 const steps = [

@@ -1,13 +1,12 @@
-import React from 'react'
 import { FaUserTie, FaMedal, FaClock, FaCamera, FaFileInvoiceDollar, FaVideo } from 'react-icons/fa'
 
 const reasons = [
-  { icon: FaUserTie,           title: 'Expert Team — Avg 12+ Yrs',  desc: 'Our engineers bring a combined 500+ years of site experience.' },
-  { icon: FaMedal,             title: 'Grade-A Quality Materials',   desc: 'Every material is tested, documented, and traceable to source.' },
-  { icon: FaClock,             title: '98% On-Time Delivery',        desc: 'Milestone-driven schedules keep every project on track.' },
-  { icon: FaCamera,            title: 'BIM & Drone Technology',      desc: 'Real-time site intelligence via drone surveys and 3D BIM.' },
-  { icon: FaFileInvoiceDollar, title: 'Full Cost Transparency',      desc: 'Itemised BOQ, monthly billing, no hidden variations.' },
-  { icon: FaVideo,             title: '24/7 Site Intelligence',      desc: 'CCTV monitoring and client dashboards for full visibility.' },
+  { icon: FaUserTie, title: 'Expert Team — Avg 12+ Yrs', desc: 'Our engineers bring a combined 500+ years of site experience.' },
+  { icon: FaMedal, title: 'Grade-A Quality Materials', desc: 'Every material is tested, documented, and traceable to source.' },
+  { icon: FaClock, title: '98% On-Time Delivery', desc: 'Milestone-driven schedules keep every project on track.' },
+  { icon: FaCamera, title: 'BIM & Drone Technology', desc: 'Real-time site intelligence via drone surveys and 3D BIM.' },
+  { icon: FaFileInvoiceDollar, title: 'Full Cost Transparency', desc: 'Itemised BOQ, monthly billing, no hidden variations.' },
+  { icon: FaVideo, title: '24/7 Site Intelligence', desc: 'CCTV monitoring and client dashboards for full visibility.' },
 ]
 
 function WhyDss() {

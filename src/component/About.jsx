@@ -1,4 +1,3 @@
-import React from 'react'
 
 function About() {
   return (
@@ -11,12 +10,12 @@ function About() {
                 <img
                   src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=600&fit=crop"
                   alt="Construction Workers"
-                  className="rounded-lg object-cover"
+                  className="w-full rounded-lg object-cover"
                 />
                 {/* Badge */}
-                <div className="absolute -bottom-[-30px] -left-20 bg-orange-500 px-6 py-4 text-white rounded-lg shadow-lg">
-                  <div className="text-4xl font-bold">18+</div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.15em]">Years of Excellence</div>
+                <div className="absolute bottom-4 left-4 md:-bottom-8 md:-left-10 bg-orange-500 px-6 py-4 text-white rounded-lg shadow-lg">
+                  <div className="text-3xl sm:text-4xl font-bold">18+</div>
+                  <div className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.15em]">Years of Excellence</div>
                 </div>
               </div>
 

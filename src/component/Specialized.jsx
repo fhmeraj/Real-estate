@@ -1,4 +1,3 @@
-import React from 'react'
 import { FaBuilding, FaTint, FaHome, FaBolt, FaVideo, FaFire, FaPaintBrush, FaTools, FaSnowflake } from 'react-icons/fa'
 
 const services = [
@@ -45,21 +44,21 @@ function Specialized() {
                   className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
                 />
 
-                {/* Overlay - darkens on hover */}
-                <div className="absolute inset-0 bg-black/50 transition duration-500 group-hover:bg-black/75" />
+                {/* Overlay - darkens on hover on desktop, slightly darker by default on mobile for readability */}
+                <div className="absolute inset-0 bg-black/65 md:bg-black/50 transition duration-500 md:group-hover:bg-black/75" />
 
                 {/* Content */}
                 <div className="relative flex h-full flex-col justify-between p-6">
 
-                  {/* Icon - shrinks on hover */}
-                  <div className="flex h-14 w-14 items-center justify-center rounded-lg border-2 border-orange-400 bg-orange-500 transition duration-300 group-hover:scale-90">
+                  {/* Icon - shrinks on hover on desktop */}
+                  <div className="flex h-14 w-14 items-center justify-center rounded-lg border-2 border-orange-400 bg-orange-500 transition duration-300 md:group-hover:scale-90">
                     <Icon className="text-2xl text-white" />
                   </div>
 
-                  {/* Text - slides up on hover */}
-                  <div className="translate-y-4 transition duration-300 group-hover:translate-y-0">
+                  {/* Text - slides up on hover on desktop, always visible on mobile */}
+                  <div className="translate-y-0 md:translate-y-4 transition duration-300 md:group-hover:translate-y-0">
                     <h3 className="mb-2 text-xl font-bold">{service.title}</h3>
-                    <p className="text-sm text-gray-300 opacity-0 transition duration-300 group-hover:opacity-100">
+                    <p className="text-sm text-gray-300 opacity-100 md:opacity-0 transition duration-300 md:group-hover:opacity-100">
                       {service.desc}
                     </p>
                   </div>

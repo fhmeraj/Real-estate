@@ -1,4 +1,3 @@
-import React from 'react'
 
 const services = [
   { emoji: '🏠', num: '01', title: 'Residential Complexes',      desc: 'Luxury and premium housing solutions — from high-rise towers to plotted developments.' },
@@ -50,6 +49,13 @@ function Service() {
               </a>
             </div>
           ))}
+        </div>
+
+        {/* Mobile View All Button */}
+        <div className="mt-8 text-center md:hidden">
+          <a href="#" className="inline-block font-semibold text-orange-500 hover:text-orange-600">
+            View All Services →
+          </a>
         </div>
 
       </div>

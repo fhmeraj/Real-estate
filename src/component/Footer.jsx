@@ -1,4 +1,3 @@
-import React from 'react'
 import { FaLinkedin, FaInstagram, FaYoutube, FaFacebook, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 
@@ -105,9 +104,9 @@ function Footer() {
             </div>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14238.900716371978!2d80.942513!3d26.848692!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1780359801276!5m2!1sen!2sin"
-              width="120%"
+              width="100%"
               height="170"
-              className="rounded-xl border-0"
+              className="w-full rounded-xl border-0"
               allowFullScreen
               loading="lazy"
             />

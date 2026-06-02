@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FaQuoteRight, FaStar } from 'react-icons/fa'
 
 const slides = [
@@ -40,7 +40,7 @@ function Testimonials() {
       <div className="mx-auto max-w-7xl px-4 md:px-8">
 
         {/* Header */}
-        <div className="mb-12 flex items-end justify-between">
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-0">
           <div>
             <div className="mb-4 flex items-center gap-2">
               <span className="h-1 w-12 bg-orange-500" />
